@@ -1,0 +1,106 @@
+[
+  {
+    "model": "auth.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$blogcase-demo-salt$hRRXpx8YZogjXTociedQ9Tb7X915y4xHrV2za+cufIE=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "alice",
+      "first_name": "Алиса",
+      "last_name": "",
+      "email": "alice@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-08-10T09:00:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$blogcase-demo-salt$hRRXpx8YZogjXTociedQ9Tb7X915y4xHrV2za+cufIE=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "bob",
+      "first_name": "Борис",
+      "last_name": "",
+      "email": "bob@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-08-10T09:05:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "auth.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$blogcase-demo-salt$hRRXpx8YZogjXTociedQ9Tb7X915y4xHrV2za+cufIE=",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "carol",
+      "first_name": "Карина",
+      "last_name": "",
+      "email": "carol@example.com",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-08-10T09:10:00Z",
+      "groups": [],
+      "user_permissions": []
+    }
+  },
+  {"model": "blog.tag", "pk": 1, "fields": {"name": "django"}},
+  {"model": "blog.tag", "pk": 2, "fields": {"name": "python"}},
+  {"model": "blog.tag", "pk": 3, "fields": {"name": "опыт"}},
+  {
+    "model": "blog.post",
+    "pk": 1,
+    "fields": {
+      "author": 2,
+      "title": "Первый проект на Django",
+      "body": "Краткая заметка о структуре Django-проекта, маршрутах и шаблонах.",
+      "visibility": "public",
+      "tags": [1, 2],
+      "created_at": "2026-08-11T08:00:00Z",
+      "updated_at": "2026-08-11T08:00:00Z"
+    }
+  },
+  {
+    "model": "blog.post",
+    "pk": 2,
+    "fields": {
+      "author": 2,
+      "title": "Черновик архитектуры",
+      "body": "Закрытая публикация.",
+      "visibility": "request",
+      "tags": [1],
+      "created_at": "2026-08-12T10:00:00Z",
+      "updated_at": "2026-08-12T10:00:00Z"
+    }
+  },
+  {
+    "model": "blog.post",
+    "pk": 3,
+    "fields": {
+      "author": 3,
+      "title": "Полезные приёмы Python",
+      "body": "Несколько практических наблюдений о коде на Python.",
+      "visibility": "public",
+      "tags": [2, 3],
+      "created_at": "2026-08-13T12:00:00Z",
+      "updated_at": "2026-08-13T12:00:00Z"
+    }
+  },
+  {"model": "blog.subscription", "pk": 1, "fields": {"follower": 1, "author": 2, "created_at": "2026-08-14T08:00:00Z"}},
+  {"model": "blog.subscription", "pk": 2, "fields": {"follower": 1, "author": 3, "created_at": "2026-08-14T08:05:00Z"}},
+  {"model": "blog.subscription", "pk": 3, "fields": {"follower": 2, "author": 1, "created_at": "2026-08-14T08:10:00Z"}},
+  {"model": "blog.subscription", "pk": 4, "fields": {"follower": 3, "author": 2, "created_at": "2026-08-14T08:15:00Z"}},
+  {"model": "blog.accessrequest", "pk": 1, "fields": {"post": 2, "requester": 1, "status": "approved", "created_at": "2026-08-15T09:00:00Z"}},
+  {"model": "blog.accessrequest", "pk": 2, "fields": {"post": 2, "requester": 3, "status": "pending", "created_at": "2026-08-15T09:10:00Z"}},
+  {"model": "blog.comment", "pk": 1, "fields": {"post": 1, "author": 1, "text": "Хорошее краткое объяснение.", "created_at": "2026-08-16T07:00:00Z"}},
+  {"model": "blog.comment", "pk": 2, "fields": {"post": 3, "author": 2, "text": "Спасибо за практические примеры.", "created_at": "2026-08-16T07:10:00Z"}}
+]

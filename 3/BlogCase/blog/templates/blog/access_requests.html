@@ -1,0 +1,31 @@
+{% extends "blog/base.html" %}
+{% block title %}Запросы доступа{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Запросы доступа</h1>
+<div class="list-group">
+    {% for item in access_requests %}
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+                <div>
+                    <strong>{{ item.requester.username }}</strong> запрашивает пост «{{ item.post.title }}»
+                    <div class="text-secondary small">Статус: {{ item.get_status_display }}</div>
+                </div>
+                {% if item.status == "pending" %}
+                    <div class="d-flex gap-2">
+                        <form method="post" action="{% url 'decide_access' item.pk 'approved' %}">
+                            {% csrf_token %}
+                            <button class="btn btn-success btn-sm" type="submit">Одобрить</button>
+                        </form>
+                        <form method="post" action="{% url 'decide_access' item.pk 'denied' %}">
+                            {% csrf_token %}
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Отклонить</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <div class="list-group-item">Запросов пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}

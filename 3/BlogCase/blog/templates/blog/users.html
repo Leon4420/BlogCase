@@ -1,0 +1,22 @@
+{% extends "blog/base.html" %}
+{% block title %}Пользователи{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Пользователи</h1>
+<div class="list-group">
+    {% for person in people %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ person.username }}</span>
+            <form method="post" action="{% url 'toggle_subscription' person.pk %}">
+                {% csrf_token %}
+                {% if person.pk in followed_ids %}
+                    <button class="btn btn-outline-secondary btn-sm" type="submit">Отписаться</button>
+                {% else %}
+                    <button class="btn btn-primary btn-sm" type="submit">Подписаться</button>
+                {% endif %}
+            </form>
+        </div>
+    {% empty %}
+        <div class="list-group-item">Других пользователей пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}

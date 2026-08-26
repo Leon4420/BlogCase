@@ -1,0 +1,15 @@
+{% extends "blog/base.html" %}
+{% block title %}Удаление поста{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h3">Удаление поста</h1>
+        <p>Удалить «{{ post.title }}»?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Удалить</button>
+            <a class="btn btn-outline-secondary" href="{% url 'post_detail' post.pk %}">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

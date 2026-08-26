@@ -1,0 +1,24 @@
+{% extends "blog/base.html" %}
+{% block title %}Требуется доступ{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h3">{{ post.title }}</h1>
+        <p>Этот пост доступен только после одобрения автора.</p>
+        {% if access_request.status == "pending" %}
+            <div class="alert alert-warning">Запрос ожидает решения.</div>
+        {% elif access_request.status == "denied" %}
+            <div class="alert alert-danger">Запрос отклонён. Его можно отправить повторно.</div>
+            <form method="post" action="{% url 'request_access' post.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Повторить запрос</button>
+            </form>
+        {% else %}
+            <form method="post" action="{% url 'request_access' post.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Запросить доступ</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
